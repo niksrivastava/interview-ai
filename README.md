@@ -23,3 +23,23 @@ A full-stack AI-powered interview preparation platform that analyzes a candidate
 ```bash
 cd Backend
 npm install
+
+```
+Create a `.env` file in `Backend/`:
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GOOGLE_GENAI_API_KEY=your_gemini_api_key
+```
+Run the backend server:
+```bash
+npm run dev
+```
+
+### 2. Frontend
+```bash
+cd Frontend
+npm install
+npm run dev
+```
