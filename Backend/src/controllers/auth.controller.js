@@ -3,10 +3,16 @@ const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
 
+const cookieOptions = {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"
+}
+
 /**
- * @name registerUserController
- * @description register a new user, expects username, email and password in the request body
- * @access Public
+- @name registerUserController
+- @description register a new user, expects username, email and password in the request body
+- @access Public
  */
 async function registerUserController(req, res) {
 
@@ -42,7 +48,7 @@ async function registerUserController(req, res) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, cookieOptions)
 
 
     res.status(201).json({
@@ -58,9 +64,9 @@ async function registerUserController(req, res) {
 
 
 /**
- * @name loginUserController
- * @description login a user, expects email and password in the request body
- * @access Public
+- @name loginUserController
+- @description login a user, expects email and password in the request body
+- @access Public
  */
 async function loginUserController(req, res) {
 
@@ -88,7 +94,7 @@ async function loginUserController(req, res) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, cookieOptions)
     res.status(200).json({
         message: "User loggedIn successfully.",
         user: {
@@ -101,9 +107,9 @@ async function loginUserController(req, res) {
 
 
 /**
- * @name logoutUserController
- * @description clear token from user cookie and add the token in blacklist
- * @access public
+- @name logoutUserController
+- @description clear token from user cookie and add the token in blacklist
+- @access public
  */
 async function logoutUserController(req, res) {
     const token = req.cookies.token
@@ -112,7 +118,7 @@ async function logoutUserController(req, res) {
         await tokenBlacklistModel.create({ token })
     }
 
-    res.clearCookie("token")
+    res.clearCookie("token", cookieOptions)
 
     res.status(200).json({
         message: "User logged out successfully"
@@ -120,9 +126,9 @@ async function logoutUserController(req, res) {
 }
 
 /**
- * @name getMeController
- * @description get the current logged in user details.
- * @access private
+- @name getMeController
+- @description get the current logged in user details.
+- @access private
  */
 async function getMeController(req, res) {
 
